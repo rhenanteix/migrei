@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: migrei, POSTGRES_PASSWORD: migrei, POSTGRES_DB: migrei}
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL","pg_isready -U migrei"], interval: 5s, timeout: 3s, retries: 10}
+  web:
+    build: .
+    command: pnpm start
+    env_file: [.env.example]
+    environment: {DATABASE_URL: postgres://migrei:migrei@postgres:5432/migrei}
+    ports: ["3000:3000"]
+    depends_on: {postgres: {condition: service_healthy}}
+  worker:
+    build: .
+    command: pnpm worker
+    env_file: [.env.example]
+    environment: {DATABASE_URL: postgres://migrei:migrei@postgres:5432/migrei}
+    depends_on: {postgres: {condition: service_healthy}}
+volumes: {pgdata: {}}

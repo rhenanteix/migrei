@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS waitlist (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), email text NOT NULL UNIQUE, criado_em timestamptz NOT NULL DEFAULT now(), origem_utm text);
+CREATE TABLE IF NOT EXISTS migrations (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), owner_id text NOT NULL, source_tool text NOT NULL, dest_tool text NOT NULL, state text NOT NULL DEFAULT 'draft', retention_days integer NOT NULL DEFAULT 14, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS id_map (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), migration_id uuid NOT NULL, entity_type text NOT NULL, source_id text NOT NULL, dest_id text, dest_url text, status text NOT NULL, attempts integer NOT NULL DEFAULT 0, error text, classification text, reason text);
+CREATE UNIQUE INDEX IF NOT EXISTS id_map_unique ON id_map (migration_id, entity_type, source_id);
+CREATE TABLE IF NOT EXISTS connections (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), owner_id text NOT NULL, tool text NOT NULL, key_id text NOT NULL, token_iv text NOT NULL, token_ciphertext text NOT NULL, token_auth_tag text NOT NULL, scopes text, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS audit_log (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), actor text NOT NULL, action text NOT NULL, migration_id uuid, details jsonb, at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS terms_acceptance (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), owner_id text NOT NULL, version text NOT NULL, accepted_at timestamptz NOT NULL DEFAULT now(), operator_contract boolean NOT NULL DEFAULT false);
+CREATE TABLE IF NOT EXISTS snapshot_cache (migration_id uuid PRIMARY KEY, payload jsonb NOT NULL, created_at timestamptz NOT NULL DEFAULT now());

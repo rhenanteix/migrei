@@ -1,0 +1,11 @@
+import {canonicalFixtureSnapshot} from "../src/core/fixtures"; import {SimulatedWriter} from "../src/core/simulated";
+import {clickupCapabilities} from "../src/connectors/clickup/capabilities"; import {dryRun} from "../src/dryrun";
+import {InMemoryIdMap,MigrationEngine} from "../src/engine";
+const snap=canonicalFixtureSnapshot(); const dry=dryRun(snap,clickupCapabilities);
+console.log("Dry run:",dry.totals,"fidelidade",dry.fidelity.toFixed(3),"ponderada",dry.weightedFidelity.toFixed(3));
+console.log("Adaptações por motivo:",dry.adaptationsByReason);
+const writer=new SimulatedWriter("clickup",clickupCapabilities);
+const res=await new MigrationEngine(new InMemoryIdMap()).run(snap,writer,{migrationId:"demo-dry"});
+const real={exact:0,adapted:0,lost:0}; for(const r of res.records)if(r.classification)real[r.classification]++;
+console.log("Execução real simulada:",real);
+console.log("Diferença dry run vs real:",Math.abs(dry.totals.exact-real.exact)+Math.abs(dry.totals.adapted-real.adapted)+Math.abs(dry.totals.lost-real.lost));
