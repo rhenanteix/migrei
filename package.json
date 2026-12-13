@@ -1,0 +1,48 @@
+{
+ "name": "migrei",
+ "version": "0.1.0",
+ "private": true,
+ "packageManager": "pnpm@9.15.0",
+ "engines": {
+  "node": ">=20"
+ },
+ "scripts": {
+  "dev": "next dev",
+  "build": "next build",
+  "start": "next start",
+  "worker": "tsx src/worker/index.ts",
+  "typecheck": "tsc --noEmit",
+  "lint": "tsx scripts/check-architecture.ts && tsc --noEmit",
+  "test": "vitest run",
+  "test:e2e": "playwright test",
+  "demo": "tsx scripts/demo.ts",
+  "demo:chaos": "tsx scripts/demo-chaos.ts",
+  "demo:dryrun": "tsx scripts/demo-dryrun.ts",
+  "seed": "tsx scripts/seed.ts",
+  "db:migrate": "tsx scripts/migrate.ts"
+ },
+ "dependencies": {
+  "next": "15.5.9",
+  "react": "19.1.0",
+  "react-dom": "19.1.0",
+  "zod": "^3.25.0",
+  "drizzle-orm": "^0.44.0",
+  "pg": "^8.16.0",
+  "pg-boss": "^10.1.0",
+  "pino": "^9.7.0",
+  "lucide-react": "^0.525.0"
+ },
+ "devDependencies": {
+  "typescript": "^5.8.0",
+  "@types/node": "^22.0.0",
+  "@types/react": "^19.0.0",
+  "@types/react-dom": "^19.0.0",
+  "@types/pg": "^8.15.0",
+  "vitest": "^3.2.0",
+  "msw": "^2.10.0",
+  "@playwright/test": "^1.54.0",
+  "tsx": "^4.20.0",
+  "drizzle-kit": "^0.31.0"
+ },
+ "type": "module"
+}
